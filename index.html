@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Día de las Flores Amarillas</title>
+  <link rel="stylesheet" href="estilos.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', Arial, sans-serif; background: #fffbe7; margin: 0; padding: 0; text-align: center; }
+    h1 { color: #ffd600; margin-top: 40px; }
+    .cta {
+      margin: 10px 5px;
+      padding: 12px 28px;
+      font-size: 18px;
+      background: #ffd600;
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      box-shadow: 2px 2px 8px #eee;
+      transition: background 0.2s;
+    }
+    .cta:hover { background: #fff176; }
+    .carta-con-fotos {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      margin: 40px auto 20px auto;
+      max-width: 900px;
+      gap: 20px;
+    }
+    .foto {
+      width: 160px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px #ffd60055;
+      border: 3px solid #ffd600;
+      background: #fff;
+    }
+    .carta {
+      background: #fffde7;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px #ffd60033;
+      padding: 30px 24px;
+      max-width: 420px;
+      text-align: left;
+      font-size: 18px;
+      color: #444;
+    }
+    #ramo {
+      display: none;
+      margin: 40px auto 20px auto;
+      background: #fffde7;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px #ffd60033;
+      padding: 24px;
+      max-width: 400px;
+    }
+    #ramo img {
+      width: 220px;
+      border-radius: 12px;
+      border: 2px solid #ffd600;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px #ffd60055;
+    }
+    .flores {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .flor {
+      position: absolute;
+      top: -60px;
+      font-size: 2.5rem;
+      animation: caer 8s linear infinite;
+    }
+    @keyframes caer {
+      0% { top: -60px; opacity: 0.7; }
+      80% { opacity: 1; }
+      100% { top: 100vh; opacity: 0; }
+    }
+    .boton-carta {
+      display: inline-block;
+      margin: 30px auto 0 auto;
+      padding: 14px 32px;
+      font-size: 18px;
+      background: #ffd600;
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      box-shadow: 2px 2px 8px #eee;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .boton-carta:hover { background: #fff176; }
+    @media (max-width: 900px) {
+      .carta-con-fotos { flex-direction: column; align-items: center; }
+      .foto { width: 80vw; height: auto; max-width: 300px; }
+      .carta { max-width: 95vw; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💛 Feliz Día de las Flores Amarillas 💛</h1>
+  <p>Un regalo lleno de luz, esperanza y amor para ti.</p>
+
+  <button class="cta" onclick="mostrarRamo()">🌼 Ver ramo de flores</button>
+  <button class="cta" onclick="toggleMusica()">🎶 Reproducir / Pausar canción</button>
+
+  <div class="carta-con-fotos">
+    <img src="foto1.jpg" alt="Foto izquierda" class="foto">
+    <div class="carta">
+      <h2>Para mi mejor amiga, mi hermana del alma 🌼</h2>
+      <p>Hoy quiero escribirte con el corazón abierto...</p>
+      <p>Desde que llegaste a mi vida, todo ha sido más luminoso...</p>
+      <p>Las flores amarillas simbolizan esperanza, amistad verdadera y alegría...</p>
+      <p>Hoy quiero regalarte, aunque sea en palabras, un ramo inmenso de flores amarillas...</p>
+      <p>Deseo que la vida siempre te sonría...</p>
+      <p>Gracias por ser mi amiga, por ser mi hermana del alma...</p>
+      <p>Hoy, en este Día de las Flores Amarillas, quiero que sepas que siempre estaré para ti...</p>
+      <p>💛 ¡Feliz Día de las Flores Amarillas, mi mejor amiga, mi hermana del alma! 💛</p>
+      <p style="text-align:right;">Con todo mi cariño,<br>[Tu nombre]</p>
+    </div>
+    <img src="foto2.jpg" alt="Foto derecha" class="foto">
+  </div>
+
+  <div id="ramo">
+    <h2>Tu ramo de flores amarillas 🌼</h2>
+    <a href="ramo.jpg" download>
+      <img src="ramo.jpg" alt="Ramo de flores amarillas">
+    </a>
+    <p>Haz clic en el ramo para descargarlo 💛</p>
+  </div>
+
+  <audio id="miAudio" src="cancion.mp3" loop></audio>
+
+  <div class="flores">
+    <span class="flor" style="left:10%; animation-delay:0s;">🌼</span>
+    <span class="flor" style="left:30%; animation-delay:2s;">🌼</span>
+    <span class="flor" style="left:50%; animation-delay:4s;">🌼</span>
+    <span class="flor" style="left:70%; animation-delay:6s;">🌼</span>
+    <span class="flor" style="left:90%; animation-delay:8s;">🌼</span>
+  </div>
+
+  <a href="carta.html" class="boton-carta">Leer carta completa</a>
+
+  <script>
+    function mostrarRamo() {
+      document.getElementById("ramo").style.display = "block";
+      document.getElementById("ramo").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function toggleMusica() {
+      const audio = document.getElementById("miAudio");
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    }
+  </script>
+</body>
+</html>
+       

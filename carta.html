@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta para Alejandra</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .carta { max-width: 700px; margin: auto; }
+    button { margin-top: 20px; padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="carta" id="carta">
+    <h2>Para ti, Alejandra, mi mejor amiga, mi hermana elegida por el corazón:</h2>
+    <p>
+      Hoy quiero escribirte con el alma abierta, sin filtros, sin reservas. Porque tú, Alejandra, mereces palabras que te abracen, que te hagan sonreír, que te recuerden lo valiosa que eres para mí. En este Día de las Flores Amarillas, quiero regalarte algo que no se marchita: mi gratitud, mi cariño, mi promesa de estar siempre contigo.
+    </p>
+    <p>
+      Desde que llegaste a mi vida, todo cambió. No fue casualidad, fue destino. Tu presencia trajo luz a mis días más oscuros, calma a mis tormentas internas, y alegría a mis silencios. Has estado en cada capítulo importante de mi historia, celebrando mis logros como si fueran tuyos, y sosteniéndome en mis caídas como si dolieran en tu propio corazón. Tu amistad es ese refugio que nunca falla, ese abrazo que no necesita palabras, esa mirada que entiende todo sin que yo diga nada.
+    </p>
+    <p>
+      Las flores amarillas simbolizan esperanza, alegría y amor sincero. Y tú eres eso: una flor que florece incluso en los inviernos más duros. Tu risa es como el sol que ilumina todo a su paso, y tu corazón es un jardín donde siempre hay espacio para sembrar bondad. No hay día en que no agradezca por tenerte en mi vida, por poder llamarte amiga, por saber que cuento contigo en cada paso que doy.
+    </p>
+    <p>
+      A veces me cuesta expresar lo que siento, porque lo que tú significas para mí va más allá de lo que las palabras pueden contener. Pero hoy quiero intentarlo. Quiero que sepas que te admiro profundamente: por tu fuerza, por tu sensibilidad, por tu forma de ver el mundo con ojos llenos de compasión. Eres valiente, eres noble, eres luz. Y si pudiera elegir a alguien para compartir esta vida, te elegiría a ti una y mil veces.
+    </p>
+    <p>
+      Gracias por tus consejos sinceros, por tus risas compartidas, por tus silencios que acompañan, por tu lealtad inquebrantable. Gracias por ser tú, sin máscaras, sin filtros, con esa autenticidad que tanto amo. Gracias por enseñarme que la verdadera amistad no se mide en tiempo, sino en profundidad. Y la nuestra, créeme, es infinita.
+    </p>
+    <p>
+      Gracias por estar cuando nadie más lo hizo. Por escucharme cuando ni yo sabía qué decir. Por celebrar mis pequeñas victorias y por levantarme cuando sentí que no podía más. Por hacerme sentir que no estoy solo, que tengo a alguien que me entiende, que me valora, que me quiere tal como soy.
+    </p>
+    <p>
+      Hoy te regalo este ramo de flores amarillas, aunque sea virtual, como símbolo de todo lo que te deseo: que nunca te falte amor, que siempre tengas motivos para sonreír, que tus sueños se cumplan uno a uno, y que la vida te abrace con la misma ternura con la que tú abrazas a los demás.
+    </p>
+    <p>
+      Quiero que sepas que siempre estaré para ti. En lo bueno y en lo malo. En la risa y en el llanto. En los comienzos y en los finales. Porque nuestra amistad no tiene fecha de caducidad. Porque lo que siento por ti es tan grande que ni las palabras alcanzan para describirlo.
+    </p>
+    <p>
+      Eres mi hermana del alma. No por sangre, sino por elección. Y eso, Alejandra, es el regalo más hermoso que la vida me ha dado.
+    </p>
+    <p>
+      Con todo mi cariño,
+    </p>
+  </div>
+  <button onclick="descargarPDF()">Descargar carta en PDF</button>
+  <script>
+    function descargarPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({
+        orientation: 'p',
+        unit: 'mm',
+        format: 'a4'
+      });
+
+      // Obtener el texto de la carta
+      const carta = document.getElementById('carta').innerText;
+      const lineas = doc.splitTextToSize(carta, 180);
+
+      let y = 20;
+      doc.setFont('Times', 'Roman');
+      doc.setFontSize(12);
+
+      lineas.forEach(linea => {
+        if (y > 280) {
+          doc.addPage();
+          y = 20;
+        }
+        doc.text(linea, 15, y);
+        y += 8;
+      });
+
+      doc.save('Carta_para_Alejandra.pdf');
+    }
+  </script>
+</body>
+</html>
+
